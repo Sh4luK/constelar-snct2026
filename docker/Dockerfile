@@ -11,6 +11,10 @@ RUN docker-php-ext-install pdo_mysql opcache \
  && a2enmod headers expires \
  && mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 
+# O PHP do Apache exige o MPM prefork; garante que só ele esteja ativo.
+RUN rm -f /etc/apache2/mods-enabled/mpm_event.* /etc/apache2/mods-enabled/mpm_worker.* \
+ && a2enmod mpm_prefork
+
 COPY docker/apache.conf /etc/apache2/sites-available/000-default.conf
 COPY docker/php.ini "$PHP_INI_DIR/conf.d/zz-constelar.ini"
 COPY docker/entrypoint.sh /usr/local/bin/constelar-entrypoint
