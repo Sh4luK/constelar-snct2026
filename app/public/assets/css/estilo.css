@@ -1142,3 +1142,20 @@ input[type="file"]::file-selector-button { margin-right: 12px; padding: 8px 14px
   .perfil-figurinha { width: min(64%, 260px); }
   html { scroll-padding-top: 16px; }
 }
+
+/* Filtros do acervo no computador: busca + 3 seletores na mesma linha */
+@media (min-width: 761px) {
+  .filtros { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 3fr); gap: 14px; align-items: end; }
+  .filtros-mais { display: block; }
+  .filtros-mais > summary { display: none; }
+  .filtros-grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: end; }
+  .filtros-acoes { grid-column: 1 / -1; }
+}
+@media (min-width: 1180px) {
+  .filtros { grid-template-columns: minmax(0, 1.7fr) minmax(0, 3fr) auto; }
+  .filtros-acoes { grid-column: auto; }
+}
+@media (max-width: 760px) {
+  .filtros-grade { grid-template-columns: 1fr; }
+}
+.filtros input[type="search"], .filtros select { height: 50px; min-height: 0; padding-top: 0; padding-bottom: 0; }
