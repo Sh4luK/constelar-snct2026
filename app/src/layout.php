@@ -56,7 +56,7 @@ function cabecalho(string $titulo, array $op = []): void
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#6a2cff">
 <meta name="description" content="<?= e($descricao) ?>">
 <?php if (!empty($op['privado'])): ?><meta name="robots" content="noindex">
@@ -90,6 +90,12 @@ function cabecalho(string $titulo, array $op = []): void
     </details>
   </div>
 </header>
+<nav class="barra-inferior" aria-label="Navegação rápida">
+  <?php foreach ([['/', 'Início', 'u-casa'], ['/cientistas.php', 'Acervo', 'u-lupa'], ['/cadastro-cientista.php', 'Indicar', 'u-mais'], ['/dados.php', 'Dados', 'u-grafico'], ['/jogo.php', 'Jogo', 'u-jogo']] as [$href, $rotulo, $ic]):
+      $ativo = $atual === $href || ($href === '/' && $atual === '/'); ?>
+    <a href="<?= $href ?>" class="<?= $href === '/cadastro-cientista.php' ? 'barra-destaque' : '' ?>"<?= $ativo ? ' aria-current="page"' : '' ?>><?= simbolo($ic, 'barra-ic') ?><span><?= $rotulo ?></span></a>
+  <?php endforeach; ?>
+</nav>
 <main id="conteudo" class="envolve">
 <?php if ($f): ?><p class="aviso aviso--<?= e($f['tipo']) ?>" role="status"><?= e($f['msg']) ?></p><?php endif;
 }

@@ -39,6 +39,10 @@
       itens.forEach((el) => el.classList.add('visivel'));
     }
 
+    // Acervo no celular: filtros extras começam recolhidos (se nenhum estiver em uso).
+    const mais = d.querySelector('.filtros-mais[data-recolher="1"]');
+    if (mais && matchMedia('(max-width: 760px)').matches) mais.removeAttribute('open');
+
     // Prévia da foto escolhida, já com o filtro da área selecionada no formulário.
     d.querySelectorAll('input[type=file][data-foto]').forEach((campo) => {
       const form = campo.form;

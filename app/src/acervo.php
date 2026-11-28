@@ -187,25 +187,20 @@ function estatisticas(): array
     ];
 }
 
-/** Gráfico de barras horizontais em SVG (sem JS, compatível com a CSP). */
+/** Gráfico de barras horizontais acessível (HTML + <progress>, legível em qualquer largura, compatível com a CSP). */
 function grafico_barras(array $linhas, string $rotulo): string
 {
     if (!$linhas) {
         return '<p class="vazio">Sem dados ainda.</p>';
     }
     $max = max(1, max(array_column($linhas, 'total')));
-    $alt = 34;
-    $h = count($linhas) * $alt;
-    $o = '<svg class="grafico" viewBox="0 0 600 ' . $h . '" role="img" aria-label="' . e($rotulo) . '" preserveAspectRatio="xMinYMin meet">';
-    foreach (array_values($linhas) as $i => $l) {
-        $y = $i * $alt;
-        $w = max(4, round(($l['total'] / $max) * 250));
+    $o = '<ul class="grafico" aria-label="' . e($rotulo) . '">';
+    foreach ($linhas as $l) {
         $classe = isset($l['area_id']) ? ' area-' . (int) $l['area_id'] : '';
-        $o .= '<g class="grafico-linha' . $classe . '">';
-        $o .= '<text class="grafico-rotulo" x="0" y="' . ($y + 22) . '">' . e(mb_strimwidth((string) $l['nome'], 0, 40, '…')) . '</text>';
-        $o .= '<rect class="grafico-barra" x="300" y="' . ($y + 7) . '" width="' . $w . '" height="20" rx="4"/>';
-        $o .= '<text class="grafico-valor" x="' . (308 + $w) . '" y="' . ($y + 22) . '">' . (int) $l['total'] . '</text>';
-        $o .= '</g>';
+        $o .= '<li class="grafico-linha' . $classe . '">'
+            . '<span class="grafico-rotulo">' . e((string) $l['nome']) . '</span>'
+            . '<progress max="' . $max . '" value="' . (int) $l['total'] . '">' . (int) $l['total'] . '</progress>'
+            . '<strong class="grafico-valor">' . (int) $l['total'] . '</strong></li>';
     }
-    return $o . '</svg>';
+    return $o . '</ul>';
 }

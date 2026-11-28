@@ -972,3 +972,173 @@ code { font: .9em/1 ui-monospace, Consolas, monospace; background: var(--papel-2
 input[type="file"] { width: 100%; padding: 10px; background: var(--branco); border: 2px dashed var(--tinta); border-radius: 12px; font: 500 .9rem/1.2 var(--sans); cursor: pointer; }
 input[type="file"]::file-selector-button { margin-right: 12px; padding: 8px 14px; border: 0; border-radius: 999px; background: var(--tinta); color: #fff; font: 700 .72rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
 @media (max-width: 520px) { .foto-envio { grid-template-columns: 1fr; } }
+
+/* ==========================================================================
+   Gráficos em HTML (painel de dados)
+   ========================================================================== */
+.grafico { display: grid; gap: 10px; }
+.grafico-linha { display: grid; grid-template-columns: minmax(0, 42%) 1fr 2.2em; gap: 12px; align-items: center; }
+.grafico-rotulo { font: 600 .86rem/1.25 var(--sans); overflow-wrap: anywhere; }
+.grafico-valor { font: 900 1.1rem/1 var(--sans); font-stretch: 68%; text-align: right; }
+.grafico progress { -webkit-appearance: none; appearance: none; width: 100%; height: 18px; border: 0; border-radius: 5px; background: var(--papel-2); overflow: hidden; }
+.grafico progress::-webkit-progress-bar { background: var(--papel-2); border-radius: 5px; }
+.grafico progress::-webkit-progress-value { background: var(--roxo); border-radius: 5px; }
+.grafico progress::-moz-progress-bar { background: var(--roxo); border-radius: 5px; }
+.grafico-linha[class*="area-"] progress::-webkit-progress-value { background: var(--cor); box-shadow: inset 0 0 0 1.5px var(--tinta); }
+.grafico-linha[class*="area-"] progress::-moz-progress-bar { background: var(--cor); }
+
+/* filtros do acervo: no computador ficam sempre abertos e sem o título */
+.filtros-mais { display: contents; }
+.filtros-mais > summary { display: none; }
+.filtros-grade { display: contents; }
+.filtros-n { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--roxo); color: #fff; font-size: .72rem; }
+
+/* barra inferior: só no celular */
+.barra-inferior { display: none; }
+
+/* ==========================================================================
+   Celular
+   ========================================================================== */
+@media (max-width: 760px) {
+  body { font-size: 1rem; padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  input:not([type="checkbox"], [type="color"], [type="hidden"], [type="file"]), select, textarea, .busca-topo input { font-size: 16px; }
+
+  /* navegação tipo aplicativo */
+  .barra-inferior {
+    position: fixed; z-index: 70; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom));
+    display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px;
+    border-radius: 24px;
+    background: rgb(255 255 255 / .72);
+    -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%);
+    border: 1px solid rgb(255 255 255 / .8);
+    box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .9), 0 10px 30px rgb(20 20 20 / .18);
+  }
+  .barra-inferior a {
+    display: grid; justify-items: center; gap: 3px; min-height: 52px; padding: 7px 2px 6px; border-radius: 18px;
+    font: 700 .64rem/1 var(--sans); letter-spacing: .04em; text-transform: uppercase; text-decoration: none; color: var(--suave);
+    -webkit-tap-highlight-color: transparent; transition: background-color .2s, color .2s, transform .3s var(--mola);
+  }
+  .barra-inferior a:active { transform: scale(.92); }
+  .barra-inferior a[aria-current="page"] { background: var(--tinta); color: #fff; }
+  .barra-ic { width: 23px; height: 23px; }
+  .barra-destaque .barra-ic { width: 30px; height: 30px; margin-top: -3px; padding: 5px; border-radius: 50%; background: var(--roxo); color: #fff; }
+  .barra-destaque[aria-current="page"] .barra-ic { background: var(--amarelo); color: var(--tinta); }
+  .topo-acoes .botao--topo { display: none; }
+  .menu > summary { min-height: 46px; }
+  .menu-painel a, .menu-painel button { padding: 12px; }
+
+  /* topo mais enxuto */
+  .topo { top: 8px; padding-top: 8px; }
+  .cabeca-pagina { padding: 34px 0 18px; }
+  .titulo-pagina { font-size: clamp(2.6rem, 13vw, 4rem); }
+  .titulo-secao { font-size: clamp(2.1rem, 10.5vw, 3rem); }
+  .lede { font-size: 1.08rem; }
+  .secao { padding-top: 56px; }
+
+  /* alvos de toque de no mínimo ~44px */
+  .chip { min-height: 36px; padding: 8px 12px; font-size: .8rem; }
+  .chip--grande { min-height: 42px; }
+  .rodape nav { grid-template-columns: 1fr 1fr; gap: 0 18px; }
+  .rodape nav a { display: flex; align-items: center; min-height: 44px; }
+  .form-rodape a, .check a, .fontes a { display: inline-block; padding: 6px 0; }
+  .etiqueta { min-height: 28px; }
+
+  /* início */
+  .hero--ferramenta { padding: 92px 14px 26px; }
+  .busca-hero { margin-top: 22px; }
+  .hero-numeros { gap: 10px 18px; font-size: .7rem; }
+  .areas-grade { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .area-cartao { min-height: 0; padding: 14px; gap: 4px; }
+  .area-cartao-ic { width: 36px; height: 36px; margin-bottom: 2px; }
+  .area-cartao-nome { font-size: 1.15rem; }
+  .cartoes-acervo--trilho, .secao .cartoes-acervo:not(.cartoes-acervo--grade) {
+    display: flex; gap: 12px; margin-inline: calc(var(--margem) * -1); padding: 4px var(--margem) 14px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  }
+  .secao .cartoes-acervo:not(.cartoes-acervo--grade)::-webkit-scrollbar { display: none; }
+  .secao .cartoes-acervo:not(.cartoes-acervo--grade) > * { flex: 0 0 84%; scroll-snap-align: center; }
+  .fluxo { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .fluxo .cartao { padding: 16px; }
+  .fluxo h3 { font-size: 1.35rem; margin: 10px 0 6px; }
+  .fluxo p { font-size: .9rem; }
+  .bloco-jogo, .bloco-tinta { padding: 28px 20px; }
+  .bloco-jogo-arte { width: 200px; }
+  .secao-cabeca { align-items: flex-start; }
+
+  /* acervo */
+  .filtros { gap: 12px; padding: 14px; }
+  .filtros-mais { display: block; }
+  .filtros-mais > summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 46px; padding: 0 14px;
+    border: var(--borda); border-radius: 12px; cursor: pointer; list-style: none;
+    font: 700 .76rem/1 var(--sans); letter-spacing: .1em; text-transform: uppercase;
+  }
+  .filtros-mais > summary::-webkit-details-marker { display: none; }
+  .filtros-mais > summary::after { content: "＋"; font-size: 1.1rem; }
+  .filtros-mais[open] > summary::after { content: "－"; }
+  .filtros-grade { display: grid; gap: 12px; margin-top: 12px; }
+  .filtros-acoes .botao { flex: 1; }
+  .resultado-barra { gap: 10px; }
+  .resultado-ferramentas { width: 100%; }
+  .resultado-ferramentas .abas { flex: 1 1 100%; justify-content: space-between; }
+  .resultado-ferramentas .abas a { flex: 1; justify-content: center; }
+  .resultado-ferramentas > .botao { flex: 1; }
+  .tabela td { padding: 14px 12px; }
+  .tabela-num { font-size: 1rem; }
+  .tabela-nome a { display: block; padding: 4px 0; font-size: 1.35rem; }
+  .tabela-pessoa { gap: 10px; }
+  .paginacao { gap: 8px; }
+  .paginacao span { font-size: .9rem; }
+  .ficha-acervo { grid-template-columns: 72px 1fr; gap: 12px; }
+  .retrato.ficha-arte { width: 72px; height: 88px; }
+  .figurinhas { grid-template-columns: repeat(2, 1fr); gap: 18px 12px; }
+  .album-nav { top: 66px; }
+
+  /* perfil: foto, texto e só depois a constelação */
+  .perfil { padding-top: 24px; gap: 22px; }
+  .perfil-lado { display: contents; }
+  .perfil-figurinha { width: min(78%, 300px); justify-self: center; order: 1; }
+  .perfil-texto { order: 2; }
+  .perfil-carta { order: 3; }
+  .titulo-pagina--nome { font-size: clamp(2.4rem, 12vw, 3.6rem); }
+  .perfil-bio { font-size: 1.1rem; }
+  .perfil-texto .grupo-botoes .botao { flex: 1 1 100%; }
+
+  /* dados */
+  .indicadores { gap: 8px; }
+  .indicadores .cartao { padding: 14px; }
+  .indicadores strong { font-size: 2.6rem; }
+  .painel-dado { padding: 18px; }
+  .painel-dado .painel-titulo { font-size: 1.35rem; }
+  .grafico-linha { grid-template-columns: 1fr 2em; gap: 4px 10px; }
+  .grafico-rotulo { grid-column: 1 / -1; }
+  .lista-recentes li { flex-direction: column; }
+
+  /* formulários: botões principais ocupam a largura */
+  .formulario > .botao, .formulario .grupo-botoes .botao { width: 100%; }
+  .foto-envio { grid-template-columns: 96px 1fr; gap: 12px; }
+  .foto-previa { width: 96px; height: 96px; }
+  .dicas { margin-top: 30px; }
+
+  /* menos animação contínua no celular (bateria) */
+  .gigante-estrela, .letreiro-trilho { animation-duration: 160s; }
+}
+
+@media (max-width: 380px) {
+  .fluxo { grid-template-columns: 1fr; }
+  .barra-inferior a { font-size: .58rem; }
+}
+@media (max-width: 760px) {
+  .tabela-nome a { padding: 9px 0; }
+  .ficha-nome a, .lista-recentes a { display: block; padding: 9px 0; }
+  .lista-recentes li { padding-top: 4px; padding-bottom: 8px; }
+  .perfil-carta { min-height: 0; }
+}
+@media (max-width: 760px) {
+  .topo { position: relative; top: 0; }
+  .album-nav { top: 8px; }
+  .perfil-texto > .kicker { display: block; line-height: 1.5; }
+  .perfil-texto > .kicker::before { display: inline-block; margin-right: 8px; vertical-align: 1px; }
+  .perfil-figurinha { width: min(64%, 260px); }
+  html { scroll-padding-top: 16px; }
+}

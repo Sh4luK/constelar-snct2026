@@ -29,7 +29,7 @@ cabecalho($c['nome'], ['descricao' => primeira_frase($c['biografia'])]);
         <span class="fig-arte"><?= simbolo('u-estrela', 'fig-brilho') ?><?= simbolo('s-ep-' . $c['variante'], 'fig-personagem') ?></span>
       <?php endif; ?>
     </div>
-    <div class="carta carta--mini">
+    <div class="carta carta--mini perfil-carta">
       <?= figura_svg($c['icone'], count($vizinhas), 'carta-figura', $indiceNaArea === false ? null : (int) $indiceNaArea) ?>
       <span class="carta-pe">
         <strong class="carta-nome"><?= e($c['constelacao']) ?></strong>

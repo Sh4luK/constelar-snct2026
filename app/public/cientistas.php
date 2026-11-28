@@ -42,6 +42,9 @@ cabecalho('Acervo', ['descricao' => 'Busque mulheres cientistas brasileiras por 
   <label class="campo filtros-busca">Buscar
     <input type="search" name="q" value="<?= e($f['q']) ?>" placeholder="Ex.: Duília, USP, vulcões, polímeros…" maxlength="80">
   </label>
+  <details class="filtros-mais" open data-recolher="<?= ($f['area'] || $f['tema'] || $f['ordem'] !== 'nome') ? '0' : '1' ?>">
+  <summary>Filtros e ordem<?php $n = ($f['area'] ? 1 : 0) + ($f['tema'] ? 1 : 0); if ($n): ?> <span class="filtros-n"><?= $n ?></span><?php endif; ?></summary>
+  <div class="filtros-grade">
   <label class="campo">Área
     <select name="area">
       <option value="">Todas</option>
@@ -65,6 +68,8 @@ cabecalho('Acervo', ['descricao' => 'Busque mulheres cientistas brasileiras por 
       <?php endforeach; ?>
     </select>
   </label>
+  </div>
+  </details>
   <?php if ($vista !== 'tabela'): ?><input type="hidden" name="vista" value="<?= e($vista === 'album' ? 'cartoes' : $vista) ?>"><?php endif; ?>
   <div class="filtros-acoes">
     <button class="botao botao--roxo">Buscar</button>
@@ -152,7 +157,7 @@ cabecalho('Acervo', ['descricao' => 'Busque mulheres cientistas brasileiras por 
   </div>
 
 <?php else: ?>
-  <div class="cartoes-acervo">
+  <div class="cartoes-acervo cartoes-acervo--grade">
     <?php foreach ($r['itens'] as $c): ?>
       <article class="cartao ficha-acervo area-<?= $c['area_id'] ?>">
         <?= retrato($c, 'ficha-arte') ?>
